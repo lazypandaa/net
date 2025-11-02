@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+google-generativeai
+openai
+python-multipart
+requests
+python-dotenv
+pydantic
+aiofiles
+httpx
