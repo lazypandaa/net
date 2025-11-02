@@ -17,8 +17,8 @@ from typing import Optional
 
 app = FastAPI()
 
-# MongoDB connection with working credentials
-MONGO_URL = "mongodb+srv://gramvani_user:GramVaani123!@firewall.jchsp.mongodb.net/gramvani?retryWrites=true&w=majority"
+# MongoDB connection
+MONGO_URL = os.getenv("MONGO_URL", "mongodb+srv://gramvani_user:GramVaani123!@firewall.jchsp.mongodb.net/gramvani?retryWrites=true&w=majority")
 client_mongo = AsyncIOMotorClient(MONGO_URL)
 db = client_mongo.gramvani
 users_collection = db.user

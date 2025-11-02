@@ -5,6 +5,8 @@
 ### 1. Backend Setup
 ```bash
 cd backend
+cp .env.example .env
+# Edit .env with your API keys
 pip install -r requirements.txt
 uvicorn main:app --reload --host 0.0.0.0 --port 8000
 ```
@@ -15,6 +17,13 @@ cd frontend
 npm install
 npm run dev
 ```
+
+## Environment Variables Required
+
+Create `backend/.env` file with:
+- `AZURE_OPENAI_API_KEY` - Your Azure OpenAI API key
+- `AZURE_SPEECH_KEY` - Your Azure Speech Services key  
+- `OPENWEATHER_API_KEY` - Your OpenWeather API key
 
 ## Troubleshooting
 
@@ -31,6 +40,12 @@ npm run dev
 ### Error: MongoDB connection failed
 **Solution:** Check internet connection and MongoDB Atlas access
 
+### Error 500 on other laptops
+**Solution:** Make sure to:
+1. Copy `.env.example` to `.env`
+2. Fill in your actual API keys in `.env`
+3. Install Python dependencies: `pip install -r requirements.txt`
+
 ## Required Services
 - MongoDB Atlas (cloud database)
 - Azure OpenAI API
@@ -39,5 +54,4 @@ npm run dev
 
 ## Default URLs
 - Frontend: http://localhost:5173
-- Backend: http://localhost:8000# net
-# net
+- Backend: http://localhost:8000
